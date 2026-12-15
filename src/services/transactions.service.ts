@@ -1,5 +1,5 @@
 import api from './api';
-import type { AccountSummary, CopyTransactionsPayload, CopyTransactionsResult, CreateTransactionPayload, PaginatedTransactions, StrategicViewTransaction, Transaction, TransactionSummary, UpdateTransactionPayload } from '../types';
+import type { AccountSummary, CopyTransactionsPayload, CopyTransactionsResult, CreateTransactionPayload, CreateTransferPayload, TransferResult, PaginatedTransactions, StrategicViewTransaction, Transaction, TransactionSummary, UpdateTransactionPayload } from '../types';
 
 export const transactionsService = {
   async getSummary(startDate: string, endDate: string): Promise<TransactionSummary> {
@@ -23,6 +23,12 @@ export const transactionsService = {
 
   async create(payload: CreateTransactionPayload): Promise<Transaction> {
     const { data } = await api.post<Transaction>('/transactions', payload);
+    return data;
+  },
+
+  /** Cria a transferência entre contas: despesa na origem e receita no destino, gravadas atomicamente. */
+  async transfer(payload: CreateTransferPayload): Promise<TransferResult> {
+    const { data } = await api.post<TransferResult>('/transactions/transfer', payload);
     return data;
   },
 

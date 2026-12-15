@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { transactionsService } from '../transactions.service';
-import { accountSummaryList, createdTransaction, paginatedTransactions, transactionSummary } from '../../test/mocks/fixtures';
+import { accountSummaryList, buildTransferResult, createdTransaction, paginatedTransactions, transactionSummary } from '../../test/mocks/fixtures';
 import { server } from '../../test/mocks/server';
 
 describe('transactionsService', () => {
@@ -154,6 +154,44 @@ describe('transactionsService', () => {
       await expect(
         transactionsService.copy({ transactionIds: ['tx-x'], targetMonths: ['2026-05'] }),
       ).rejects.toThrow();
+    });
+  });
+
+  describe('transfer', () => {
+    const payload = {
+      debitAccountId: 'acc-1',
+      creditAccountId: 'acc-2',
+      categoryId: 'cat-transfer',
+      transactionItemId: 'item-1',
+      amount: 250,
+      transactionDate: '2026-04-10',
+    };
+
+    it('posts to /transactions/transfer and returns the linked pair', async () => {
+      let capturedBody: unknown;
+      server.use(
+        http.post('http://localhost:3000/transactions/transfer', async ({ request }) => {
+          capturedBody = await request.json();
+          return HttpResponse.json(buildTransferResult(payload), { status: 201 });
+        }),
+      );
+
+      const result = await transactionsService.transfer(payload);
+
+      expect(capturedBody).toEqual(payload);
+      expect(result.debit).toMatchObject({ type: 'expense', amount: 250, account: { id: 'acc-1' } });
+      expect(result.credit).toMatchObject({ type: 'income', amount: 250, account: { id: 'acc-2' } });
+      expect(result.debit.transferId).toBe(result.credit.transferId);
+    });
+
+    it('throws when the backend rejects the transfer with 400', async () => {
+      server.use(
+        http.post('http://localhost:3000/transactions/transfer', () =>
+          HttpResponse.json({ message: 'Source and destination accounts must be different' }, { status: 400 }),
+        ),
+      );
+
+      await expect(transactionsService.transfer({ ...payload, creditAccountId: 'acc-1' })).rejects.toThrow();
     });
   });
 });
