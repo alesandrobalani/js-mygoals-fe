@@ -190,4 +190,32 @@ describe('DashboardPage', () => {
       expect(screen.getByRole('status')).toHaveTextContent('1 lançamento criado');
     });
   });
+
+  describe('transfer', () => {
+    it('opens the transfer modal and reloads the summary after a transfer', async () => {
+      let summaryCalls = 0;
+      server.use(
+        http.get('http://localhost:3000/transactions/summary', () => {
+          summaryCalls += 1;
+          return HttpResponse.json(transactionSummary);
+        }),
+      );
+      renderWithProviders(<DashboardPage />);
+
+      await userEvent.click(await screen.findByRole('button', { name: /Transferência/ }));
+      const dialog = await screen.findByRole('dialog', { name: 'Transferência entre contas' });
+      expect(dialog).toBeInTheDocument();
+
+      await waitFor(() => expect(screen.getByLabelText(/Conta de origem/)).toBeEnabled());
+      await userEvent.type(screen.getByLabelText(/Valor/), '100');
+      await userEvent.selectOptions(screen.getByLabelText(/Conta de origem/), 'acc-1');
+      await userEvent.selectOptions(screen.getByLabelText(/Conta de destino/), 'acc-2');
+      await userEvent.selectOptions(screen.getByLabelText(/Item/), 'item-1');
+      const callsBefore = summaryCalls;
+      await userEvent.click(screen.getByRole('button', { name: 'Transferir' }));
+
+      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Transferência entre contas' })).not.toBeInTheDocument());
+      await waitFor(() => expect(summaryCalls).toBeGreaterThan(callsBefore));
+    });
+  });
 });

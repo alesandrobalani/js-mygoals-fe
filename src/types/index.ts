@@ -69,6 +69,8 @@ export interface Transaction {
   updatedAt: string;
   dueDate: string;
   settled: boolean;
+  /** Presente nos dois lançamentos de uma transferência entre contas (liga o par). */
+  transferId?: string;
 }
 
 export interface PaginatedTransactions {
@@ -92,6 +94,29 @@ export interface CreateTransactionPayload {
 }
 
 export type UpdateTransactionPayload = CreateTransactionPayload;
+
+/** Corpo de `POST /transactions/transfer` (espelha `CreateTransferTransactionDto`). */
+export interface CreateTransferPayload {
+  /** Conta de origem (recebe a despesa). */
+  debitAccountId: string;
+  /** Conta de destino (recebe a receita). */
+  creditAccountId: string;
+  /** Categoria com `isTransfer = true`. */
+  categoryId: string;
+  transactionItemId: string;
+  amount: number;
+  transactionDate: string;
+  description?: string;
+  /** Padrão no backend: `transactionDate`. */
+  dueDate?: string;
+  /** Padrão no backend: `true`. */
+  settled?: boolean;
+}
+
+export interface TransferResult {
+  debit: Transaction;
+  credit: Transaction;
+}
 
 export interface Account {
   id: string;

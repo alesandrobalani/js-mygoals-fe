@@ -7,6 +7,7 @@ import { DashboardView } from './DashboardPage.view';
 import { TransactionsGrid } from '../components/TransactionsGrid';
 import { AccountsPanel } from '../components/AccountsPanel';
 import { CreateTransactionModal } from '../components/CreateTransactionModal';
+import { CreateTransferModal } from '../components/CreateTransferModal';
 import { getMonthRange } from '../utils/date';
 import { formatCurrency } from '../utils/format';
 
@@ -16,6 +17,7 @@ export function DashboardPage() {
   const [selectedYear, setSelectedYear] = useState(now.getFullYear());
   const [selectedMonth, setSelectedMonth] = useState(now.getMonth());
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isTransferOpen, setIsTransferOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
@@ -92,6 +94,7 @@ export function DashboardPage() {
         year={selectedYear}
         month={selectedMonth}
         onOpenModal={() => setIsModalOpen(true)}
+        onOpenTransfer={() => setIsTransferOpen(true)}
         onPrevMonth={handlePrevMonth}
         onNextMonth={handleNextMonth}
         onMonthChange={handleMonthChange}
@@ -118,6 +121,12 @@ export function DashboardPage() {
       {isModalOpen && (
         <CreateTransactionModal
           onClose={() => setIsModalOpen(false)}
+          onSuccess={handleTransactionCreated}
+        />
+      )}
+      {isTransferOpen && (
+        <CreateTransferModal
+          onClose={() => setIsTransferOpen(false)}
           onSuccess={handleTransactionCreated}
         />
       )}

@@ -14,6 +14,14 @@ export function getMonthRange(year: number, month: number): { startDate: string;
   };
 }
 
+/** Data local (não UTC) no formato YYYY-MM-DD. */
+export function toISODate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 /** Competência (YYYY-MM) de uma data no formato YYYY-MM-DD ou ISO. */
 export function toYearMonth(date: string): YearMonth {
   return date.slice(0, 7);

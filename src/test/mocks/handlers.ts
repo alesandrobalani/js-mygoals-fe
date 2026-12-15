@@ -1,8 +1,9 @@
 import { http, HttpResponse } from 'msw';
-import type { CopyTransactionsPayload } from '../../types';
+import type { CopyTransactionsPayload, CreateTransferPayload } from '../../types';
 import {
   accountsList,
   buildCopyResult,
+  buildTransferResult,
   accountSummaryList,
   adminUser,
   authResponse,
@@ -67,6 +68,11 @@ export const handlers = [
 
   http.post(`${BASE}/transactions`, () => {
     return HttpResponse.json(createdTransaction, { status: 201 });
+  }),
+
+  http.post(`${BASE}/transactions/transfer`, async ({ request }) => {
+    const payload = (await request.json()) as CreateTransferPayload;
+    return HttpResponse.json(buildTransferResult(payload), { status: 201 });
   }),
 
   http.put(`${BASE}/transactions/:id`, () => {
