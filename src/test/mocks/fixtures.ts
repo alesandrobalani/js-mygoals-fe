@@ -13,6 +13,8 @@ import {
   type StrategicViewTransaction,
   type CopyTransactionsPayload,
   type CopyTransactionsResult,
+  type CreateTransferPayload,
+  type TransferResult,
 } from '../../types';
 
 export const adminUser: User = {
@@ -94,7 +96,11 @@ export const categoriesList: TransactionCategory[] = [
   { id: 'cat-1', name: 'Renda' },
   { id: 'cat-2', name: 'Alimentação' },
   { id: 'cat-3', name: 'Contas' },
+  { id: 'cat-transfer', name: 'Transferência', isTransfer: true },
 ];
+
+/** Categorias de transferência (`isTransfer`) presentes em `categoriesList`. */
+export const transferCategories = categoriesList.filter((c) => c.isTransfer);
 
 export const accountsList: Account[] = [
   { id: 'acc-1', name: 'Conta Corrente', updatedAt: '2026-01-01T00:00:00.000Z' },
@@ -214,7 +220,28 @@ export const transferTransaction: Transaction = {
   dueDate: '2026-04-20T00:00:00.000Z',
   updatedAt: '2026-04-20T00:00:00.000Z',
   settled: true,
+  transferId: 'transfer-1',
 };
+
+/** Resposta de `POST /transactions/transfer`: o par ligado pelo mesmo `transferId`. */
+export function buildTransferResult(payload: CreateTransferPayload): TransferResult {
+  const accountName = (id: string) => accountsList.find((a) => a.id === id)?.name ?? id;
+  const category = categoriesList.find((c) => c.id === payload.categoryId) ?? { id: payload.categoryId, name: 'Transferência', isTransfer: true };
+  const base = {
+    description: payload.description,
+    amount: payload.amount,
+    category,
+    transactionDate: payload.transactionDate,
+    dueDate: payload.dueDate ?? payload.transactionDate,
+    updatedAt: '2026-04-20T00:00:00.000Z',
+    settled: payload.settled ?? true,
+    transferId: 'transfer-1',
+  };
+  return {
+    debit: { ...base, id: 'tx-transfer-debit', type: TransactionType.EXPENSE, account: { id: payload.debitAccountId, name: accountName(payload.debitAccountId) } },
+    credit: { ...base, id: 'tx-transfer-credit', type: TransactionType.INCOME, account: { id: payload.creditAccountId, name: accountName(payload.creditAccountId) } },
+  };
+}
 
 /**
  * Simula o backend de cópia: para cada lançamento x mês de destino, mesmo dia do

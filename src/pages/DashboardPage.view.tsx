@@ -13,6 +13,7 @@ interface DashboardViewProps {
   year: number;
   month: number;
   onOpenModal: () => void;
+  onOpenTransfer: () => void;
   onPrevMonth: () => void;
   onNextMonth: () => void;
   onMonthChange: (year: number, month: number) => void;
@@ -25,6 +26,7 @@ export function DashboardView({
   year,
   month,
   onOpenModal,
+  onOpenTransfer,
   onPrevMonth,
   onNextMonth,
   onMonthChange,
@@ -33,12 +35,20 @@ export function DashboardView({
     <div>
       <div className="flex items-center justify-between mb-2">
         <h1 className="text-2xl font-bold text-slate-800">Olá, {userName}!</h1>
-        <button
-          onClick={onOpenModal}
-          className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium rounded-lg transition-colors"
-        >
-          + Nova Transação
-        </button>
+        <div className="flex flex-wrap justify-end gap-2">
+          <button
+            onClick={onOpenTransfer}
+            className="px-4 py-2 border border-sky-600 text-sky-700 hover:bg-sky-50 text-sm font-medium rounded-lg transition-colors"
+          >
+            ⇄ Transferência
+          </button>
+          <button
+            onClick={onOpenModal}
+            className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium rounded-lg transition-colors"
+          >
+            + Nova Transação
+          </button>
+        </div>
       </div>
       <p className="text-slate-500 mb-6">Bem-vindo ao MyGoals — seu controle financeiro familiar.</p>
 

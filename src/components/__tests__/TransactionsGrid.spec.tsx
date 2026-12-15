@@ -546,4 +546,55 @@ describe('TransactionsGrid', () => {
       expect(toolbar()).toHaveTextContent('1 selecionado');
     });
   });
+
+  describe('transfer rows', () => {
+    const SEARCH = 'http://localhost:3000/transactions/search';
+
+    beforeEach(() => {
+      server.use(
+        http.get(SEARCH, () =>
+          HttpResponse.json({ ...paginatedTransactions, data: [transactionsList[0], transferTransaction], total: 2 }),
+        ),
+      );
+    });
+
+    it('disables editing for transfer transactions only', async () => {
+      renderWithProviders(<TransactionsGrid {...defaultProps} onEditTransaction={onEditTransaction} />);
+
+      const blocked = await screen.findByRole('button', { name: 'Transferências não podem ser editadas' });
+      expect(blocked).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Editar transação' })).toBeEnabled();
+
+      await userEvent.click(blocked);
+      expect(onEditTransaction).not.toHaveBeenCalled();
+    });
+
+    it('warns that both sides are removed and deletes the transfer', async () => {
+      let deletedId = '';
+      server.use(
+        http.delete('http://localhost:3000/transactions/:id', ({ params }) => {
+          deletedId = String(params.id);
+          return new HttpResponse(null, { status: 204 });
+        }),
+      );
+      renderWithProviders(<TransactionsGrid {...defaultProps} onEditTransaction={onEditTransaction} />);
+
+      const removeButtons = await screen.findAllByRole('button', { name: 'Remover transação' });
+      await userEvent.click(removeButtons[1]);
+
+      expect(screen.getByText(/Os dois lançamentos \(origem e destino\) serão removidos/)).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Confirmar' }));
+
+      await waitFor(() => expect(deletedId).toBe(transferTransaction.id));
+    });
+
+    it('keeps the regular confirmation message for non-transfer rows', async () => {
+      renderWithProviders(<TransactionsGrid {...defaultProps} onEditTransaction={onEditTransaction} />);
+
+      const removeButtons = await screen.findAllByRole('button', { name: 'Remover transação' });
+      await userEvent.click(removeButtons[0]);
+
+      expect(screen.getByText(`Deseja remover a transação "${transactionsList[0].description}"?`)).toBeInTheDocument();
+    });
+  });
 });

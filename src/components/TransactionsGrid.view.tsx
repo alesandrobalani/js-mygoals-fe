@@ -265,9 +265,10 @@ export function TransactionsGridView({
                     <div className="flex flex-col xl:flex-row items-center justify-center gap-1">
                       <button
                         onClick={() => onEditTransaction(tx)}
-                        aria-label="Editar transação"
-                        title="Editar"
-                        className="p-0.5 md:p-1 rounded text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition-colors"
+                        disabled={!!tx.transferId}
+                        aria-label={tx.transferId ? 'Transferências não podem ser editadas' : 'Editar transação'}
+                        title={tx.transferId ? 'Transferências não podem ser editadas; exclua e crie novamente' : 'Editar'}
+                        className="p-0.5 md:p-1 rounded text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-slate-400"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />

@@ -166,7 +166,11 @@ export function TransactionsGrid({
       />
       {transactionToRemove && (
         <ConfirmDialog
-          message={`Deseja remover a transação "${transactionToRemove.description ?? 'selecionada'}"?`}
+          message={
+            transactionToRemove.transferId
+              ? `"${transactionToRemove.description ?? 'Transferência'}" faz parte de uma transferência. Os dois lançamentos (origem e destino) serão removidos. Deseja continuar?`
+              : `Deseja remover a transação "${transactionToRemove.description ?? 'selecionada'}"?`
+          }
           onConfirm={handleConfirmRemove}
           onCancel={() => { setTransactionToRemove(null); setRemoveError(''); }}
           loading={removing}
