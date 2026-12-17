@@ -99,8 +99,8 @@ export function DashboardPage() {
         onNextMonth={handleNextMonth}
         onMonthChange={handleMonthChange}
       />
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
-        <div className="flex-1 min-w-0">
+      <div className="flex flex-col xl:flex-row gap-6 items-start">
+        <div className="w-full flex-1 min-w-0">
           <TransactionsGrid
             refreshKey={refreshKey}
             startDate={startDate}
@@ -110,7 +110,7 @@ export function DashboardPage() {
             onCopySuccess={() => setRefreshKey((k) => k + 1)}
           />
         </div>
-        <div className="w-full lg:w-80 shrink-0">
+        <div className="w-full xl:w-80 shrink-0">
           <AccountsPanel
             refreshKey={refreshKey}
             startDate={startDate}
