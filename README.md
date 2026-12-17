@@ -14,7 +14,7 @@ Frontend do sistema de controle financeiro familiar **MyGoals**.
 - Autenticação de usuário (login / logout / refresh token automático)
 - Gestão de usuários: listagem e criação (apenas Admin)
 - Rotas protegidas por JWT
-- Layout responsivo para Web desktop e Mobile Android
+- Layout responsivo para Web desktop e Mobile Android: em celulares e tablets (< 1024px) o grid de transações vira uma lista em cartões, os cards de resumo ficam em 2 colunas compactas e o menu superior ocupa duas linhas; o painel de contas fica ao lado do grid a partir de 1280px e a coluna "Data" da tabela só aparece a partir de 1536px
 - **Dashboard de Transações** (`/dashboard`): cards de saldo, receitas e despesas com navegação por mês (anterior/próximo e seleção direta de mês/ano)
 - Grid de transações do mês selecionado com paginação (20 / 50 / 100 registros por página)
 - Painel de contas ao lado do grid de transações: nome da conta e saldos efetivado/estimado até a data fim do mês selecionado, ordenado pela maior quantidade de transações no período e ocultando contas sem valores efetivado e estimado

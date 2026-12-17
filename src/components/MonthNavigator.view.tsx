@@ -17,11 +17,11 @@ export function MonthNavigatorView({ year, month, onPrev, onNext, onChange }: Mo
   }
 
   return (
-    <div className="flex items-center justify-center gap-3 mb-6">
+    <div className="flex items-center justify-center gap-3 my-3 sm:mt-0 sm:mb-6">
       <button
         onClick={onPrev}
         aria-label="Mês anterior"
-        className="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
+        className="p-2 sm:p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
       >
         <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="15 18 9 12 15 6" />
@@ -44,7 +44,7 @@ export function MonthNavigatorView({ year, month, onPrev, onNext, onChange }: Mo
       <button
         onClick={onNext}
         aria-label="Próximo mês"
-        className="p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
+        className="p-2 sm:p-1 rounded hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
       >
         <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="9 18 15 12 9 6" />

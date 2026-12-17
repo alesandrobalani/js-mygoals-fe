@@ -3,6 +3,7 @@ import type { CopyTransactionsResult, Transaction } from '../types';
 import { TransactionType } from '../types';
 import { transactionsService } from '../services/transactions.service';
 import { useAsync } from '../hooks/useAsync';
+import { COMPACT_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import { TransactionsGridView } from './TransactionsGrid.view';
 import { formatCurrency } from '../utils/format';
 import { toYearMonth } from '../utils/date';
@@ -32,6 +33,7 @@ export function TransactionsGrid({
   /** Chamado após copiar lançamentos, para atualizar resumo e painel. */
   onCopySuccess?: () => void;
 }) {
+  const compact = useMediaQuery(COMPACT_QUERY);
   const [page, setPage] = useState(1);
   const [filterText, setFilterText] = useState('');
   const [period, setPeriod] = useState({ startDate, endDate });
@@ -144,6 +146,7 @@ export function TransactionsGrid({
   return (
     <>
       <TransactionsGridView
+        compact={compact}
         selectedIds={selected}
         isSelectable={isCopyable}
         onToggleSelect={handleToggleSelect}

@@ -1,0 +1,1 @@
+a área de cards iniciais esta muito grande tomando muito área da página, ela devem continuar em destaque, mas não precisam tomar tanto espaço vertical
